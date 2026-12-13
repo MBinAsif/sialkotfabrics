@@ -1,0 +1,153 @@
+.profileMenu {
+  position: relative;
+  justify-self: end;
+  z-index: 30;
+  min-width: 0;
+}
+.profileMenu .notificationCounter {
+  background: #954655;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 36px;
+}
+.profileMenu > summary {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 24px;
+}
+.profileMenu > summary::-webkit-details-marker { display: none; }
+.profileMenu > summary > span:first-child {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+.profileMenu > summary:focus-visible { outline: 2px solid #78698e; outline-offset: 3px; }
+.profileMenu:not([open]) > .dropdown { display: none; }
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  display: flex;
+  flex-direction: column;
+  width: min(320px, calc(100vw - 36px));
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  padding: 12px;
+  background: linear-gradient(135deg, #ffffff70, #eee8f342);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  color: #33323f;
+  border: 1px solid #ffffffb8;
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 #ffffffb3, 0 16px 40px #40354d29;
+  white-space: normal;
+  scrollbar-width: thin;
+  scrollbar-color: #a69ab2 transparent;
+}
+.dropdown::-webkit-scrollbar,
+.syncReviewBody::-webkit-scrollbar,
+.syncReviewList::-webkit-scrollbar { display: block; width: 7px; height: 7px; }
+.dropdown::-webkit-scrollbar-thumb,
+.syncReviewBody::-webkit-scrollbar-thumb,
+.syncReviewList::-webkit-scrollbar-thumb { background: #a69ab2; border-radius: 8px; }
+.dropdown p { padding: 10px 12px 14px; color: #625b6e; line-height: 1.5; }
+.dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+.dropdown button svg { flex-shrink: 0; }
+.dropdown button:hover, .dropdown button[aria-current="page"] { background: #ffffff66; }
+@supports not (backdrop-filter: blur(1px)) {
+  .dropdown { background: #f5f2f9; }
+}
+.mobileNavigation { display: none; }
+.syncReviewModal { overflow: hidden; }
+.syncReview { display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 0; }
+.syncReviewModal[open] { display: flex; flex-direction: column; }
+.syncReviewModal :global(.modal-head) { flex-shrink: 0; margin-bottom: 20px; }
+.syncReviewBody {
+  display: grid;
+  gap: 16px;
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #a69ab2 transparent;
+}
+.syncReviewAlert {
+  display: flex;
+  gap: 12px;
+  padding: 15px;
+  color: #713846;
+  background: #fff0f1;
+  border: 1px solid #e8bec6;
+  border-radius: 14px;
+}
+.syncReviewAlert svg { flex-shrink: 0; margin-top: 2px; }
+.syncReviewAlert strong { display: block; font-size: 13px; }
+.syncReviewAlert p { margin: 5px 0 0; line-height: 1.5; overflow-wrap: anywhere; }
+.syncReviewIntro { margin: 0; color: #655d70; line-height: 1.6; }
+.syncReviewDetails { display: grid; gap: 8px; padding: 16px; background: #ffffff70; border-radius: 12px; color: #51485c; line-height: 1.6; overflow-wrap: anywhere; }
+.syncReviewDetails p { margin: 0; }
+.syncReviewDetails button { justify-self: start; white-space: normal; }
+.syncReviewDetails summary, .syncReviewOwnerTools summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.syncReviewDetails details p { margin: 8px 0; }
+.syncReviewOwnerTools { flex-shrink: 0; border-top: 1px solid #d6cddd; color: #65556c; }
+.syncReviewOwnerTools .syncReviewDangerZone { border-top: 0; padding-top: 8px; }
+.syncReviewSuccess { color: #34594c; background: #edf6f0; border-color: #c2d9c9; }
+.syncReviewStats { display: flex; gap: 10px; margin: 0; }
+.syncReviewStats span { flex: 1; padding: 12px; background: #f5f1f8; border: 1px solid #e3dce9; border-radius: 12px; color: #746a7d; font-size: 12px; }
+.syncReviewStats b { display: block; color: #393240; font-size: 20px; margin-bottom: 3px; }
+.syncReviewList {
+  max-height: 270px;
+  overflow: auto;
+  border: 1px solid #e3dce9;
+  border-radius: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #a69ab2 transparent;
+}
+.syncReviewItem { display: flex; gap: 12px; align-items: center; padding: 11px 13px; border-bottom: 1px solid #eee9f1; }
+.syncReviewItem:last-child { border-bottom: 0; }
+.syncReviewItem > span { width: 28px; flex-shrink: 0; color: #75677f; font-size: 11px; font-variant-numeric: tabular-nums; }
+.syncReviewItem > div { min-width: 0; overflow-wrap: anywhere; }
+.syncReviewItem strong, .syncReviewItem small { display: block; }
+.syncReviewItem small, .syncReviewList > small { color: #71657a; margin-top: 3px; }
+.syncReviewList > small { display: block; padding: 12px; }
+.syncReviewActions { display: flex; flex-wrap: wrap; flex-shrink: 0; gap: 10px; padding-top: 16px; border-top: 1px solid #d6cddd; }
+.syncReviewActions button { min-height: 44px; border-radius: 12px; padding: 11px 16px; }
+.syncReviewActions button:last-child { margin-left: auto; }
+.syncReviewActions svg, .syncReviewDiscard svg { flex-shrink: 0; }
+.syncReviewDangerZone { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid #d6cddd; }
+.syncReviewDangerZone p { margin: 0; color: #65556c; font-size: 13px; font-weight: 600; }
+.syncReviewDangerZone small { margin-top: 5px; font-weight: 400; line-height: 1.5; }
+.syncReviewDiscard { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid #d8aeb9; border-radius: 12px; background: #fff7f8; color: #853b4d; font-size: 12px; font-weight: 600; }
+.syncReviewDiscard:hover:not(:disabled) { background: #fbe7ec; }
+@media (max-width: 600px) {
+  .syncReview { min-width: 0; }
+  .syncReviewActions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .syncReviewActions button { white-space: normal; }
+  .syncReviewActions button:last-child { grid-row: 1; margin-left: 0; }
+  .syncReviewDangerZone { align-items: stretch; flex-direction: column; }
+}
+@media (max-width: 600px) {
+  .mobileNavigation { display: grid; border-bottom: 1px solid #d6cfdf; padding-bottom: 8px; margin-bottom: 8px; }
+  .profileMenu > summary > span:first-child { display: none; }
+}
+
+.syncReviewMessage { padding: 12px; border: 1px solid #d9cfe3; border-radius: 10px; background: #fff9; }
+.syncReviewMessage p { margin: 5px 0 0; }
