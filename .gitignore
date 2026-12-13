@@ -372,28 +372,9 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Application account model (the generic Python lib rule above is unrelated).
+# Application library code (overrides the generic Python `lib/` rule above).
 !lib/
-lib/*
-!lib/stockwell/
-lib/stockwell/*
-!lib/stockwell/accounts.ts
-!lib/stockwell/journals.ts
-!lib/stockwell/bank-vouchers.ts
-!lib/stockwell/operations.ts
-!lib/stockwell/operation-validation.ts
-!lib/stockwell/recovery.ts
-!lib/stockwell/backup-archive.ts
-!lib/stockwell/report-print.ts
-!lib/stockwell/attachments.ts
-!lib/stockwell/attachment-client.ts
-!lib/stockwell/cache-migrations.ts
-!lib/stockwell/notification-format.ts
-!lib/stockwell/voucher-register.ts
-!lib/stockwell/reconciliation.ts
-!lib/stockwell/report-audit.ts
-!lib/stockwell/reconciliation-runner.ts
-!lib/stockwell/ledger-export.ts
+!lib/**
 
 
 sync-files.zip
